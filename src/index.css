@@ -21,6 +21,13 @@ html {
   background: #070504;
 }
 
+.hero-paused .flame,
+.hero-paused .smoke,
+.page-hidden .flame,
+.page-hidden .smoke {
+  animation-play-state: paused;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -273,6 +280,38 @@ img {
 }
 
 @media (max-width: 768px) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .grain {
+    mix-blend-mode: normal;
+    opacity: 0.035;
+  }
+
+  .food-cutout {
+    filter: none;
+  }
+
+  .flame {
+    filter: none;
+  }
+
+  .smoke {
+    filter: blur(3px);
+  }
+
+  .plate-fire::before {
+    filter: blur(6px);
+  }
+
+  #kitchen,
+  #visit,
+  footer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 720px;
+  }
+
   .plate {
     width: min(92%, 340px);
     height: 68px;

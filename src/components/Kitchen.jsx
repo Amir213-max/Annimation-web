@@ -23,11 +23,13 @@ export default function Kitchen() {
         ease: "power3.out",
         scrollTrigger: { trigger: root.current, start: "top 72%" },
       });
-      gsap.to(".kitchen-photo", {
-        yPercent: -8,
-        ease: "none",
-        scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom top", scrub: true },
-      });
+      if (!window.matchMedia("(max-width: 768px)").matches) {
+        gsap.to(".kitchen-photo", {
+          yPercent: -8,
+          ease: "none",
+          scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom top", scrub: true },
+        });
+      }
     }, root);
     return () => ctx.revert();
   }, []);
@@ -56,6 +58,7 @@ export default function Kitchen() {
         </div>
         <div className="kitchen-reveal relative overflow-hidden">
           <picture>
+            <source media="(max-width: 768px)" srcSet="/assets/kitchen-sm.webp" type="image/webp" />
             <source srcSet="/assets/kitchen.webp" type="image/webp" />
             <img
               src="/assets/kitchen.jpg"
@@ -63,6 +66,7 @@ export default function Kitchen() {
               width={1920}
               height={1080}
               decoding="async"
+              loading="lazy"
               className="kitchen-photo h-[420px] w-full object-cover object-center md:h-[560px]"
             />
           </picture>

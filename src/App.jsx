@@ -5,8 +5,10 @@ import Kitchen from "./components/Kitchen.jsx";
 import Visit from "./components/Visit.jsx";
 import Footer from "./components/Footer.jsx";
 import CartDrawer from "./components/CartDrawer.jsx";
+import usePauseOffscreen from "./hooks/usePauseOffscreen.js";
 
 export default function App() {
+  usePauseOffscreen("#menu");
   const [cartOpen, setCartOpen] = useState(false);
   const [items, setItems] = useState([]);
 

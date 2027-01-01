@@ -1,9 +1,11 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { FlameField, SmokeField } from "./Atmosphere.jsx";
+import useIsMobile from "../hooks/useIsMobile.js";
 
 export default function SteakScene({ playKey }) {
   const root = useRef(null);
+  const mobile = useIsMobile();
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
@@ -25,16 +27,17 @@ export default function SteakScene({ playKey }) {
     <div ref={root} className="relative flex h-full min-h-[340px] items-center justify-center">
       <div className="relative flex w-[min(100%,500px)] flex-col items-center pt-10">
         <div className="steak-smoke">
-          <SmokeField count={8} />
+          <SmokeField count={mobile ? 4 : 8} />
         </div>
         <img
-          src="/assets/steak-cutout.png"
+          src="/assets/steak-cutout.webp"
           alt="The Signature Ribeye"
+          decoding="async"
           className="steak-cut food-cutout relative z-20 w-[84%] object-contain"
         />
         <div className="steak-pan skillet relative z-10 -mt-16" />
         <div className="steak-fire plate-fire">
-          <FlameField count={13} />
+          <FlameField count={mobile ? 8 : 13} />
         </div>
       </div>
     </div>

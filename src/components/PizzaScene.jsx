@@ -1,9 +1,11 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { FlameField, SmokeField } from "./Atmosphere.jsx";
+import useIsMobile from "../hooks/useIsMobile.js";
 
 export default function PizzaScene({ playKey }) {
   const root = useRef(null);
+  const mobile = useIsMobile();
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
@@ -25,16 +27,17 @@ export default function PizzaScene({ playKey }) {
     <div ref={root} className="relative flex h-full min-h-[340px] items-center justify-center">
       <div className="relative flex w-[min(100%,520px)] flex-col items-center pt-8">
         <div className="pizza-steam">
-          <SmokeField count={8} />
+          <SmokeField count={mobile ? 4 : 8} />
         </div>
         <img
-          src="/assets/pizza-cutout.png"
+          src="/assets/pizza-cutout.webp"
           alt="The Margherita"
+          decoding="async"
           className="pizza-final food-cutout relative z-10 w-full object-contain"
         />
         <div className="pizza-plate plate relative z-[5] -mt-10" />
         <div className="pizza-fire plate-fire">
-          <FlameField count={12} />
+          <FlameField count={mobile ? 7 : 12} />
         </div>
       </div>
     </div>

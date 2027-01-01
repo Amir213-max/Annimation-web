@@ -5,12 +5,14 @@ import { categories } from "../data/menu.js";
 import BurgerScene from "./BurgerScene.jsx";
 import PizzaScene from "./PizzaScene.jsx";
 import SteakScene from "./SteakScene.jsx";
+import useIsMobile from "../hooks/useIsMobile.js";
 
 export default function HeroShowcase({ onAdd }) {
   const [active, setActive] = useState("burgers");
   const [qty, setQty] = useState(1);
   const [doneness, setDoneness] = useState("Medium rare");
   const [playKey, setPlayKey] = useState(0);
+  const mobile = useIsMobile();
 
   const item = useMemo(() => categories.find((c) => c.id === active), [active]);
 
@@ -25,6 +27,7 @@ export default function HeroShowcase({ onAdd }) {
       <img
         src="/assets/stage-bg.webp"
         alt=""
+        decoding="async"
         className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[center_68%]"
       />
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(7,5,4,0.72)_0%,rgba(7,5,4,0.28)_38%,rgba(7,5,4,0.08)_62%,rgba(7,5,4,0.22)_100%)]" />
@@ -118,10 +121,10 @@ export default function HeroShowcase({ onAdd }) {
             <AnimatePresence mode="wait">
               <motion.div
                 key={`${active}-${playKey}`}
-                initial={{ opacity: 0, scale: 1.04, filter: "blur(8px)" }}
-                animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-                exit={{ opacity: 0, scale: 0.96, filter: "blur(10px)" }}
-                transition={{ duration: 0.5 }}
+                initial={mobile ? { opacity: 0, y: 16 } : { opacity: 0, scale: 1.04, filter: "blur(8px)" }}
+                animate={mobile ? { opacity: 1, y: 0 } : { opacity: 1, scale: 1, filter: "blur(0px)" }}
+                exit={mobile ? { opacity: 0, y: -10 } : { opacity: 0, scale: 0.96, filter: "blur(10px)" }}
+                transition={{ duration: mobile ? 0.35 : 0.5 }}
                 className="h-full"
               >
                 {active === "burgers" && <BurgerScene playKey={playKey} />}

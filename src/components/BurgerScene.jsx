@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { FlameField, SmokeField } from "./Atmosphere.jsx";
+import useIsMobile from "../hooks/useIsMobile.js";
 
 const layers = [
   { clip: "inset(74% 0 0 0)", from: 70, rotate: -3 },
@@ -13,6 +14,7 @@ const layers = [
 
 export default function BurgerScene({ playKey }) {
   const root = useRef(null);
+  const mobile = useIsMobile();
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
@@ -33,6 +35,7 @@ export default function BurgerScene({ playKey }) {
         )
         .fromTo(".burger-final", { opacity: 0, scale: 1.03 }, { opacity: 1, scale: 1, duration: 0.4 }, "-=0.08")
         .to(".burger-layer", { opacity: 0, duration: 0.28 }, "-=0.28")
+        .set(".burger-layer", { visibility: "hidden" })
         .fromTo(".burger-smoke", { opacity: 0 }, { opacity: 1, duration: 0.5 }, "-=0.2");
     }, root);
     return () => ctx.revert();
@@ -40,30 +43,32 @@ export default function BurgerScene({ playKey }) {
 
   return (
     <div ref={root} className="relative flex h-full min-h-[340px] items-center justify-center">
-      <div className="burger-glow pointer-events-none absolute h-[78%] w-[78%] rounded-full bg-[radial-gradient(circle,rgba(208,138,58,0.28),transparent_68%)] blur-2xl" />
+      <div className="burger-glow pointer-events-none absolute h-[78%] w-[78%] rounded-full bg-[radial-gradient(circle,rgba(208,138,58,0.28),transparent_68%)] md:blur-2xl" />
       <div className="relative w-[min(100%,500px)] pt-8">
         <div className="burger-smoke">
-          <SmokeField count={8} />
+          <SmokeField count={mobile ? 4 : 8} />
         </div>
         <div className="relative z-10 mx-auto aspect-[1172/998] w-[86%]">
           {layers.map((layer) => (
             <img
               key={layer.clip}
-              src="/assets/burger-cutout.png"
+              src="/assets/burger-cutout.webp"
               alt=""
-              className="burger-layer food-cutout absolute inset-0 h-full w-full object-contain"
+              decoding="async"
+              className="burger-layer absolute inset-0 h-full w-full object-contain"
               style={{ clipPath: layer.clip }}
             />
           ))}
           <img
-            src="/assets/burger-cutout.png"
+            src="/assets/burger-cutout.webp"
             alt="The Ember Burger"
+            decoding="async"
             className="burger-final food-cutout absolute inset-0 h-full w-full object-contain"
           />
         </div>
         <div className="burger-plate plate relative z-[5] mx-auto -mt-8" />
         <div className="burger-fire plate-fire">
-          <FlameField count={12} />
+          <FlameField count={mobile ? 7 : 12} />
         </div>
       </div>
     </div>
