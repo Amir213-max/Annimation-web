@@ -1,0 +1,7 @@
+node_modules
+dist
+_crops
+_ref_frames
+_crop_assets.py
+_export_public_assets.py
+.DS_Store
